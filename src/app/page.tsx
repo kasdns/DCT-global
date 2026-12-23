@@ -1477,8 +1477,20 @@ export default function Dashboard() {
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
             className="absolute inset-0 z-[999] flex flex-col items-center justify-center overflow-hidden"
-            style={{ background: 'radial-gradient(ellipse at center, #0a0a14 0%, var(--bg-void) 70%)' }}
+            style={{ background: 'radial-gradient(ellipse at 50% 40%, #211b0e 0%, #0c0b09 38%, #050507 75%)' }}
           >
+            {/* Imperial Intelligence — decorative background only */}
+            <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-[0]" style={{
+              backgroundImage: 'repeating-radial-gradient(circle at 50% 42%, transparent 0px, transparent 69px, rgba(212,175,55,0.10) 70px, transparent 71px, transparent 90px), linear-gradient(90deg, transparent 49.9%, rgba(212,175,55,0.10) 50%, transparent 50.1%), linear-gradient(0deg, transparent 57.9%, rgba(212,175,55,0.10) 58%, transparent 58.1%)',
+            }} />
+            <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-[0]" style={{
+              background: 'radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,0.65) 100%)',
+            }} />
+            <motion.div aria-hidden="true" className="absolute left-0 right-0 h-16 pointer-events-none z-[1] motion-reduce:hidden"
+              initial={{ top: '-10%' }} animate={{ top: '110%' }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
+              style={{ background: 'linear-gradient(to bottom, transparent, rgba(212,175,55,0.045), transparent)', borderBottom: '1px solid rgba(212,175,55,0.12)' }} />
+
             {/* ── Scanline CRT overlay ── */}
             <div className="absolute inset-0 pointer-events-none z-[1]" style={{
               backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(212,175,55,0.015) 2px, rgba(212,175,55,0.015) 4px)',
@@ -1565,7 +1577,7 @@ export default function Dashboard() {
 
             {/* ── OSIRIS title — letter-by-letter stagger ── */}
             <div className="flex items-center gap-[2px] mb-3 z-[2]">
-              {'DCT GLOBAL'.split('').map((letter, i) => (
+              {'DCT'.split('').map((letter, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
@@ -1625,7 +1637,7 @@ export default function Dashboard() {
             </div>
 
             {/* ── Decorative grid lines ── */}
-            <div className="absolute inset-0 pointer-events-none z-[0]" style={{ opacity: 0.03 }}>
+            <div className="absolute inset-0 pointer-events-none z-[0]" style={{ opacity: 0.13 }}>
               <div className="absolute inset-0" style={{
                 backgroundImage: 'linear-gradient(rgba(212,175,55,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.5) 1px, transparent 1px)',
                 backgroundSize: '60px 60px',
@@ -1853,7 +1865,7 @@ export default function Dashboard() {
       <motion.div data-hud initial={{ opacity: 0, y: -20 }} animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }} transition={hudIn(0.15)} className={`absolute top-4 z-[200] pointer-events-none flex flex-col`} style={{ left: isMobile ? '24px' : '64px', right: '24px' }}>
         <div className="flex items-center gap-3 w-fit">
           <div className="flex flex-col items-start gap-0.5">
-            <h1 className="text-lg md:text-xl font-bold tracking-[0.4em] text-[#D4AF37] font-mono">DCT GLOBAL</h1>
+            <h1 className="text-lg md:text-xl font-bold tracking-[0.4em] text-[#D4AF37] font-mono">DCT</h1>
             <span className="text-[9px] md:text-[10px] font-mono tracking-[0.2em] opacity-80 uppercase text-[#D4AF37]">OPEN SOURCE INTELLIGENCE</span>
           </div>
         </div>

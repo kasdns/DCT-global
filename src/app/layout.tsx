@@ -3,8 +3,8 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import "./globals.css";
 
 const SITE_URL = "https://dct-global.onrender.com";
-const SITE_NAME = "DCT GLOBAL";
-const SITE_TITLE = "DCT GLOBAL — Open Source Intelligence Platform | Live Flight Tracking, CCTV, OSINT Tools & More";
+const SITE_NAME = "DCT";
+const SITE_TITLE = "DCT — Open Source Intelligence Platform | Live Flight Tracking, CCTV, OSINT Tools & More";
 const SITE_DESCRIPTION = "The open-source Palantir alternative. Track live aircraft, satellites, and worldwide CCTV cameras on a 3D globe. Run Nmap scans, DNS lookups, WHOIS queries, SSL cert analysis & threat intelligence — all from your browser. 20+ data sources including live earthquake, wildfire, cyber threat and conflict feeds, plus mapped reference data such as nuclear facilities. Free & open source.";
 
 export const viewport: Viewport = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s | DCT GLOBAL Intelligence",
+    template: "%s | DCT Intelligence",
   },
   description: SITE_DESCRIPTION,
   keywords: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "defense stocks", "commodities tracker",
     
     // Brand
-    "DCT Global", "DictatorCrypto",
+    "DCT", "DictatorCrypto",
   ],
   authors: [{ name: "Osiris Project", url: "https://github.com/simplifaisoul/osiris" }],
   creator: "Osiris Project",
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "DCT GLOBAL — The Open-Source Palantir Alternative | Live Flights, CCTV, Satellites & OSINT Tools",
+    title: "DCT — The Open-Source Palantir Alternative | Live Flights, CCTV, Satellites & OSINT Tools",
     description: "Track 10K+ aircraft, 2K satellites & worldwide CCTV on a 3D globe. Run Nmap, DNS, WHOIS & threat intel scans from your browser. 20+ live intelligence feeds. Free. Open source.",
     type: "website",
     siteName: SITE_NAME,
@@ -102,14 +102,14 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "DCT GLOBAL — Open Source Intelligence Platform with Live Tracking & OSINT Tools",
+        alt: "DCT — Open Source Intelligence Platform with Live Tracking & OSINT Tools",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "🛰️ DCT GLOBAL — Open Source Palantir Alternative | Live Tracking + OSINT Tools",
+    title: "🛰️ DCT — Open Source Palantir Alternative | Live Tracking + OSINT Tools",
     description: "Track 10K+ flights, satellites & CCTV worldwide. Run Nmap, DNS, WHOIS scans from your browser. 20+ live intel feeds. Free & open source.",
     images: [`${SITE_URL}/og-image.png`],
   },
@@ -118,7 +118,7 @@ export const metadata: Metadata = {
   other: {
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "DCT GLOBAL",
+    "apple-mobile-web-app-title": "DCT",
     "mobile-web-app-capable": "yes",
     "msapplication-TileColor": "#06060C",
     "msapplication-config": "none",
@@ -129,8 +129,8 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "DCT GLOBAL — OSINT Toolkit & Intelligence Platform",
-  alternateName: ["DCT GLOBAL", "DictatorCrypto Global"],
+  name: "DCT — OSINT Toolkit & Intelligence Platform",
+  alternateName: ["DCT", "DictatorCrypto Global"],
   url: SITE_URL,
   description: SITE_DESCRIPTION,
   applicationCategory: "SecurityApplication",
@@ -196,7 +196,7 @@ export default function RootLayout({
 
       </head>
       <body className="antialiased">
-        <ErrorBoundary name="DCT GLOBAL Core">
+        <ErrorBoundary name="DCT Core">
           {children}
         </ErrorBoundary>
       </body>
