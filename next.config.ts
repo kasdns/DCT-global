@@ -79,7 +79,7 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
-          { key: 'Content-Security-Policy', value: "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: wss: data: blob:; frame-ancestors 'self' https://14-08-2013.ton.run https://chougar59bot.ton http://chougar59bot.ton https://chougar59bot.ton.run;" },
+          { key: 'Content-Security-Policy', value: "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: wss: data: blob:; frame-ancestors 'self' https://14-08-2013.ton.run https://chougar59bot.ton http://chougar59bot.ton https://chougar59bot.ton.run https://chougar59bot.ton.resistance.dog https://14-08-2013.ton.resistance.dog https://14-08-2013.ton http://14-08-2013.ton;" },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
