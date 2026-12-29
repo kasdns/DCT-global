@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useState, useRef, useCallback, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useState, useRef, useCallback, useMemo, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Layers, BarChart3, Newspaper, Search, X, Globe, MapPinned, Route, Radar, Satellite, Moon, ExternalLink, AlertTriangle, Activity, Database, Wifi, Play, Network, Crosshair, Bluetooth, Pentagon, Radio , PenLine, Orbit, Mountain } from 'lucide-react';
@@ -65,6 +65,48 @@ import { describeFlight, lidarFlightAt } from '@/lib/lidar/usgs';
 import type { TerrainBridge } from '@/lib/oi/assist/tools';
 import { isYouTubeUrl, youtubeEmbedUrl } from '@/lib/youtube';
 import { useLiveVideoId } from '@/lib/use-live-video';
+const UNIVERSE_URL = 'https://kasdns.github.io/dictatorcrypto-universe./';
+const TON_UNIVERSE_URL = 'https://14-08-2013.ton.run/';
+const subscribeToDctFrame = () => () => {};
+const isStandaloneDct = () => window.self === window.top;
+const isStandaloneDctServer = () => false;
+
+/** The embedded DCT uses the Universe's own back bar. A direct visit needs its own exit. */
+function UniverseReturn({ isMobile }: { isMobile: boolean }) {
+  const standalone = useSyncExternalStore(subscribeToDctFrame, isStandaloneDct, isStandaloneDctServer);
+  if (!standalone) return null;
+
+  return (
+    <a
+      href={UNIVERSE_URL}
+      aria-label="Return to DictatorCrypto Universe"
+      title="Return to DictatorCrypto Universe"
+      onClick={(event) => {
+        event.preventDefault();
+        let destination = UNIVERSE_URL;
+        try {
+          if (document.referrer && new URL(document.referrer).origin === new URL(TON_UNIVERSE_URL).origin) {
+            destination = TON_UNIVERSE_URL;
+          }
+        } catch {
+          // An absent or malformed referrer uses the verified GitHub Pages home.
+        }
+        // Direct main-page navigation, not history.back() or the DCT entry animation.
+        window.location.replace(destination);
+      }}
+      className="fixed z-[1100] flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/50 bg-[#08080D]/95 text-[#D4AF37] shadow-lg backdrop-blur-md transition-colors hover:bg-[#D4AF37]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] pointer-events-auto"
+      style={{
+        top: isMobile ? 'max(16px, env(safe-area-inset-top, 0px))' : 'max(48px, env(safe-area-inset-top, 0px))',
+        right: 'max(16px, env(safe-area-inset-right, 0px))',
+      }}
+    >
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M19 12H5m7-7-7 7 7 7" />
+      </svg>
+    </a>
+  );
+}
+
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
@@ -1466,6 +1508,7 @@ export default function Dashboard() {
 
   return (
     <main className="fixed inset-0 w-full h-full bg-[var(--bg-void)] overflow-hidden">
+      <UniverseReturn isMobile={isMobile} />
 
       {/* ── SPLASH ── */}
       <AnimatePresence onExitComplete={() => setSplashGone(true)}>
