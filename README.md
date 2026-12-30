@@ -1,3 +1,7 @@
+# DCT Global — privacy-focused public edition
+
+This fork removes identity/breach lookup, visitor IP analytics/geolocation, active network scanners and automatic Telegram channel collection. The former endpoints return HTTP 410; public RSS now displays headlines and original links only. See UPDATE-RU.md for deployment and limitations. Legacy screenshots and upstream feature descriptions below are historical, not features promised by this build.
+
 <div align="center">
 
 # ⬡ OSIRIS

@@ -26,7 +26,6 @@ services:
     restart: unless-stopped
     networks:
       - default
-      - umami_default
 
   osiris-cache:
     image: nginx:alpine
@@ -60,10 +59,6 @@ services:
 volumes:
   nginx-cache:
 
-networks:
-  umami_default:
-    external: true
-
 # ── CasaOS app-store metadata (ignored by plain Docker Compose) ──
 x-casaos:
   architectures:
@@ -95,12 +90,6 @@ x-casaos:
   index: /
   webui_port: 3000
   envs:
-    - container: SCANNER_URL
-      description:
-        en_us: "(Optional) RECON scanner backend URL, e.g. http://scanner:7700"
-    - container: SCANNER_KEY
-      description:
-        en_us: "(Optional) RECON scanner shared secret (must match backend OSIRIS_KEY)."
     - container: FIRMS_API_KEY
       description:
         en_us: "(Optional) NASA FIRMS API key for active-fire data."
